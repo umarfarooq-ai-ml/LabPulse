@@ -2,12 +2,11 @@
 import asyncio
 import os
 from pathlib import Path
-import re
 import secrets
 import tempfile
 import threading
 
-import httpx
+from lab_transport import dispatch
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -48,20 +47,6 @@ def initialize():
     return app, public, threading.Lock()
 
 
-async def dispatch(app, request, cookies):
-    path = request["path"]
-    method = request["method"]
-    if method not in ("GET", "POST", "DELETE") or not re.fullmatch(
-        r"/api/[a-z0-9/]+(?:\?student_id=[0-9]+)?", path
-    ):
-        raise ValueError("Invalid request")
-    # ASGITransport calls the local FastAPI app directly, without a network port.
-    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),
-                                 base_url="https://labpulse.local", cookies=cookies) as client:
-        response = await client.request(method, path, json=request.get("body"))
-        return {"status": response.status_code, "body": response.json()}, dict(client.cookies)
-
-
 api, directory, lock = initialize()
 component = components.declare_component("labpulse", path=str(directory))
 st.markdown("""<style>
@@ -76,7 +61,7 @@ event = component(reply=last, key="labpulse_ui", default=None)
 if event and event.get("id") != last.get("id"):
     try:
         with lock:
-            result, state.cookies = asyncio.run(dispatch(api, event, state.get("cookies", {})))
+            result, state.lab_cookies = asyncio.run(dispatch(api, event, state.get("lab_cookies", {})))
     except Exception:
         result = {"status": 400, "body": {"detail": "Unable to process this request."}}
     state.reply = {"id": event["id"], **result}
