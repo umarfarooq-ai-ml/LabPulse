@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 @st.cache_resource
-def initialize():
+def initialize(ui_version):
     # Streamlit exposes top-level secrets as environment variables.
     try:
         settings = st.secrets.to_dict()
@@ -47,7 +47,8 @@ def initialize():
     return app, public, threading.Lock()
 
 
-api, directory, lock = initialize()
+ui_version = tuple((ROOT / "frontend" / name).stat().st_mtime_ns for name in ("index.html", "style.css", "app.js"))
+api, directory, lock = initialize(ui_version)
 component = components.declare_component("labpulse", path=str(directory))
 st.markdown("""<style>
 .stMainBlockContainer {padding:0!important;max-width:100%!important}
@@ -66,3 +67,4 @@ if event and event.get("id") != last.get("id"):
         result = {"status": 400, "body": {"detail": "Unable to process this request."}}
     state.reply = {"id": event["id"], **result}
     st.rerun()
+

@@ -1093,11 +1093,12 @@ if (addStudentForm) {
 
                 showMessage(
                     addStudentMessage,
-                    `${data.student.name} added successfully.`,
+                    `${data.student.name} (Roll No. ${data.student.roll_number}) added successfully.`,
                     "success"
                 );
 
                 addStudentForm.reset();
+                studentSearch.value = "";
 
                 // Refresh count + student table
                 await loadAdminDashboard();
@@ -1131,6 +1132,19 @@ if (addStudentForm) {
 // ADMIN STUDENTS
 // =========================================
 
+const studentSearch = document.getElementById("studentSearch");
+let roster = [];
+
+function openStudentSection(input) {
+    input.closest(".admin-table-card").scrollIntoView({block: "start"});
+    input.focus({preventScroll: true});
+}
+
+document.getElementById("goAdd").onclick = () =>
+    openStudentSection(document.getElementById("newStudentName"));
+document.getElementById("goList").onclick = () => openStudentSection(studentSearch);
+studentSearch.addEventListener("input", renderRoster);
+
 async function loadAdminStudents() {
 
     const response =
@@ -1146,8 +1160,18 @@ async function loadAdminStudents() {
 
     }
 
-    const students =
-        await response.json();
+    const data = await response.json();
+    if (!adminLoggedIn) return;
+    roster = data;
+    renderRoster();
+}
+
+function renderRoster() {
+    const query = studentSearch.value.trim().toLowerCase();
+    const students = roster.filter(s => s.name.toLowerCase().includes(query) ||
+        s.roll_number.toLowerCase().includes(query));
+    document.getElementById("studentMatches").textContent =
+        students.length + " of " + roster.length + " students";
 
     const table =
         document.getElementById(
@@ -1255,6 +1279,11 @@ document.getElementById(
         const response = await fetch("/api/admin/logout", {method: "POST"});
         if (!response.ok) return;
         adminLoggedIn = false;
+        roster = [];
+        studentSearch.value = "";
+        renderRoster();
+        addStudentForm.reset();
+        clearMessage(addStudentMessage);
 
         adminDashboard.classList.add(
             "hidden"

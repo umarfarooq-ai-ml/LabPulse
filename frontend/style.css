@@ -1207,3 +1207,22 @@ footer {
         flex-direction: column;
     }
 }
+
+.student-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+}
+.student-actions button {
+    color: var(--lime);
+    font: inherit;
+    font-weight: 700;
+    font-size: 13px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+.student-actions button:hover { text-decoration: underline; }
+.student-search { margin-bottom: 18px; }
+.student-search small { color: var(--muted); }
+.admin-table-card { scroll-margin-top: 30px; }

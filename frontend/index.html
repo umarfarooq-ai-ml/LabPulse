@@ -478,11 +478,12 @@
                         class="summary-number"
                         id="adminStudents"
                     >
-                        40
+                        —
                     </div>
 
-                    <div class="summary-note">
-                        Registered students
+                    <div class="summary-note student-actions">
+                        <button type="button" id="goAdd">+ Add Student</button>
+                        <button type="button" id="goList">View Students</button>
                     </div>
 
                 </div>
@@ -623,7 +624,7 @@
 
                             <input
                                 type="text"
-                                id="newStudentName"
+                                id="newStudentName" maxlength="100"
                                 placeholder="e.g. Hassan"
                                 autocomplete="off"
                                 required
@@ -640,8 +641,8 @@
 
                             <input
                                 type="text"
-                                id="newStudentRoll"
-                                placeholder="e.g. 1041"
+                                id="newStudentRoll" maxlength="50"
+                                placeholder="e.g. 1042"
                                 autocomplete="off"
                                 required
                             >
@@ -691,6 +692,11 @@
 
                     </div>
 
+                </div>
+                <div class="input-group student-search">
+                    <label for="studentSearch">Search by name or roll number</label>
+                    <input type="search" id="studentSearch" placeholder="Find a student" autocomplete="off">
+                    <small id="studentMatches" aria-live="polite"></small>
                 </div>
 
 
