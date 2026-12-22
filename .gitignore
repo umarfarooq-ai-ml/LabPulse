@@ -8,3 +8,5 @@ __pycache__/
 Admin Email*.txt
 .vscode/
 .idea/
+.streamlit/secrets.toml
+secrets.toml

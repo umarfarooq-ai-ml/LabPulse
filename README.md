@@ -11,7 +11,7 @@ LabPulse helps students find an available computer before they sit down. A stude
 2. Select **Use This Computer** on a free workstation. The available count drops by one.
 3. Select **Release Computer** when finished so someone else can use it.
 
-The live lab has 30 workstations and 40 fictional students. Open a second browser with a different sample student to see updates across sessions. The admin panel is restricted. Use only sample data. The SQLite database can reset when the cloud instance restarts.
+The live lab has 30 workstations and 40 fictional students. Open a second browser with a different sample student to see updates across sessions. The admin panel is restricted. Use only sample data. When configured with PostgreSQL, the lab keeps its data across app restarts. The local SQLite fallback is temporary on cloud hosts.
 
 ## How it works
 
@@ -19,7 +19,7 @@ The live lab has 30 workstations and 40 fictional students. Open a second browse
 | --- | --- |
 | HTML, CSS and JavaScript | Display workstation availability and handle student and admin actions |
 | Python and FastAPI | Serve the interface, validate requests and manage sessions |
-| SQLAlchemy and SQLite | Store the lab, computers, student records and assignments |
+| SQLAlchemy with PostgreSQL or SQLite | Store the lab, computers, student records and assignments |
 
 Student identification uses a name and roll number for demonstration. It does not verify a real identity. Admin routes require a signed session, and admin passwords are hashed with Argon2.
 
@@ -44,5 +44,6 @@ Use the included [Blueprint](render.yaml) to create a free Python web service. T
 
 ## Hosting options
 
-- **Streamlit Community Cloud** runs `streamlit_app.py`. A Streamlit component uses the original HTML, CSS and JavaScript, and forwards actions to FastAPI in the same Python process. Set `ADMIN_PASSWORD` privately in Streamlit Secrets before initializing the database to choose an admin password. Otherwise the app generates a random password.
+- **Streamlit Community Cloud** runs `streamlit_app.py`. A Streamlit component uses the original HTML, CSS and JavaScript, and forwards actions to FastAPI in the same Python process. Set `DATABASE_URL` to a private PostgreSQL connection string and `ADMIN_PASSWORD` to a unique password in Streamlit Secrets. Restart the app to apply password changes. The first launch initializes an empty database with sample data. Use a dedicated database and keep both values out of Git.
 - **Local browser sandbox** in `docs/` uses browser storage and prefilled demo admin fields. Serve that folder with a static web server for an isolated walkthrough without Python API calls.
+

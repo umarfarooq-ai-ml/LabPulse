@@ -1,3 +1,5 @@
+import os
+from sqlalchemy.engine import make_url
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
@@ -6,20 +8,26 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 # DATABASE CONFIGURATION
 # =========================
 
-DATABASE_URL = "sqlite:///./labpulse.db"
+def create_lab_engine():
+    raw = os.getenv("DATABASE_URL")
+    if raw is None:
+        return create_engine("sqlite:///./labpulse.db",
+                             connect_args={"check_same_thread": False})
+    url = make_url(raw.strip())
+    if url.get_backend_name() not in ("postgres", "postgresql"):
+        raise ValueError("DATABASE_URL must be a PostgreSQL connection string.")
+    url = url.set(drivername="postgresql+psycopg")
+    return create_engine(
+        url, pool_size=2, max_overflow=2, pool_pre_ping=True,
+        hide_parameters=True,
+        connect_args={"sslmode": "verify-full", "sslrootcert": "system",
+                      "connect_timeout": 10, "prepare_threshold": None},
+    )
 
 
-# =========================
-# DATABASE ENGINE
-# =========================
-
-engine = create_engine(
-    DATABASE_URL,
-    connect_args={"check_same_thread": False}
-)
+engine = create_lab_engine()
 
 
-# =========================
 # DATABASE SESSION
 # =========================
 

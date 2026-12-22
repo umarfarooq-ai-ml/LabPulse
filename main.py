@@ -235,31 +235,11 @@ def get_computers(
     db: Session = Depends(get_db)
 ):
 
-    computers = (
-        db.query(Computer)
-        .order_by(Computer.id)
-        .all()
-    )
-
+    rows = (db.query(Computer, Student.name, Student.roll_number)
+            .outerjoin(Student, Student.id == Computer.student_id)
+            .order_by(Computer.id).all())
     result = []
-
-    for computer in computers:
-
-        student_name = None
-        student_roll_number = None
-
-        if computer.student_id:
-
-            student = (
-                db.query(Student)
-                .filter(Student.id == computer.student_id)
-                .first()
-            )
-
-            if student:
-                student_name = student.name
-                student_roll_number = student.roll_number
-
+    for computer, student_name, student_roll_number in rows:
         result.append({
             "id": computer.id,
             "computer_number": computer.computer_number,

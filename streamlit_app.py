@@ -17,8 +17,17 @@ ROOT = Path(__file__).resolve().parent
 
 @st.cache_resource
 def initialize():
-    # One SQLite lab shared by all sessions in this process.
+    # Streamlit exposes top-level secrets as environment variables.
+    try:
+        settings = st.secrets.to_dict()
+    except FileNotFoundError:
+        settings = {}
+    for name in ("DATABASE_URL", "ADMIN_PASSWORD"):
+        if name in settings:
+            os.environ[name] = settings[name]
     os.environ["LABPULSE_DEMO"] = "1"
+    if os.getenv("DATABASE_URL") and not os.getenv("ADMIN_PASSWORD"):
+        raise RuntimeError("Set ADMIN_PASSWORD in Streamlit Secrets before connecting PostgreSQL.")
     os.environ.setdefault("ADMIN_PASSWORD", secrets.token_urlsafe(32))
     import seed
     from main import app

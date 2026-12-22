@@ -1,5 +1,6 @@
 import os
 from argon2 import PasswordHasher
+from argon2.exceptions import InvalidHashError, VerificationError
 from getpass import getpass
 from database import Base, SessionLocal, engine
 from models import Student, Lab, Computer, Admin
@@ -9,12 +10,15 @@ from models import Student, Lab, Computer, Admin
 # CREATE DATABASE TABLES
 # ==========================================
 
-Base.metadata.create_all(bind=engine)
-
 db = SessionLocal()
 
 
 try:
+    if engine.dialect.name == "postgresql":
+        from sqlalchemy import text
+        db.execute(text("SELECT pg_advisory_xact_lock(41907612)"))
+    Base.metadata.create_all(bind=db.connection())
+    starting_lab = db.query(Lab).first() is None
 
     # ==========================================
     # 1. STUDENTS
@@ -24,7 +28,7 @@ try:
 
 
     # Add students only once
-    if db.query(Student).count() == 0:
+    if starting_lab and db.query(Student).count() == 0:
 
         for name, roll_number in students_data:
 
@@ -56,8 +60,7 @@ try:
         )
 
         db.add(lab)
-        db.commit()
-        db.refresh(lab)
+        db.flush()
 
         print("Computer Lab 1 created.")
 
@@ -97,28 +100,23 @@ try:
     # 4. ADMIN
     # ==========================================
 
-    admin = db.query(Admin).first()
-
-    if admin is None:
-
-        password = os.environ.get("ADMIN_PASSWORD") or getpass("Choose a new local demo admin password: ")
+    admin = db.query(Admin).filter_by(email="admin@labpulse.com").first()
+    password = os.getenv("ADMIN_PASSWORD")
+    if admin is None and password is None:
+        password = getpass("Choose a new local admin password: ")
+    if password is not None:
         if not password.strip():
             raise ValueError("A password is required.")
-        admin = Admin(
-            email="admin@labpulse.com",
-            password=PasswordHasher().hash(password)
-        )
+        hasher = PasswordHasher()
+        if admin is None:
+            admin = Admin(email="admin@labpulse.com", password=hasher.hash(password))
+            db.add(admin)
+        else:
+            try:
+                hasher.verify(admin.password, password)
+            except (InvalidHashError, VerificationError):
+                admin.password = hasher.hash(password)
 
-        db.add(admin)
-
-        print("Admin account created.")
-
-    else:
-
-        print("Admin already exists.")
-
-
-    # ==========================================
     # SAVE EVERYTHING
     # ==========================================
 
@@ -132,10 +130,4 @@ finally:
 print("")
 print("======================================")
 print("       LABPULSE DATABASE READY")
-print("======================================")
-print("Students : 40")
-print("Lab      : Computer Lab 1")
-print("Computers: 30")
-print("--------------------------------------")
-print("Admin Email    : admin@labpulse.com")
 print("======================================")
