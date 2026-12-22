@@ -5,13 +5,15 @@
 
 LabPulse helps students find an available computer before they sit down. A student selects a free workstation and releases it when finished. The lab administrator can see which computers are occupied, manage the student roster and free a workstation if someone forgets to check out.
 
-## Try the demo
+## [Try the interactive demo](https://umarfarooq-ai-ml.github.io/LabPulse/)
 
 1. Enter **Student 1** and roll number **1001**. If that student is already using a computer, try **Student 2** and **1002**.
 2. Choose a free PC and watch its status change to **In Use**.
 3. Release the PC so the next student can use it.
 
-The demo starts with 30 workstations and 40 fictional students. Everyone shares the same lab. Use sample data only. The free Render service can take about a minute to wake up, and its SQLite data resets after a restart.
+The GitHub Pages demo starts with 30 workstations and 40 fictional students. Open the admin view in a second tab of the same browser and use the prefilled demo fields to watch a workstation change status. Only enter fictional data.
+
+The demo in `docs/` uses browser storage. Each browser has its own lab. For a shared lab with server-side admin authentication, run the original Python app below.
 
 ## How it works
 
@@ -36,6 +38,7 @@ python -m venv .venv
 
 Choose a local admin password when prompted. Open [LabPulse](http://127.0.0.1:8000/) or explore the [API documentation](http://127.0.0.1:8000/docs). The local admin email is `admin@labpulse.com`. Re-running the seed script preserves the existing account.
 
-## Deploy on Render
+## Optional deployment on Render
 
 Use the included [Blueprint](render.yaml) to create a free Python web service. The service seeds sample records at startup and checks `/api/health`. Keep the generated admin password in Render. The public demo restricts student sign-in to existing records.
+
