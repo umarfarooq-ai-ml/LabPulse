@@ -1,4 +1,5 @@
 import os
+import certifi
 from sqlalchemy.engine import make_url
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
@@ -20,7 +21,7 @@ def create_lab_engine():
     return create_engine(
         url, pool_size=2, max_overflow=2, pool_pre_ping=True,
         hide_parameters=True,
-        connect_args={"sslmode": "verify-full", "sslrootcert": "system",
+        connect_args={"sslmode": "verify-full", "sslrootcert": certifi.where(),
                       "connect_timeout": 10, "prepare_threshold": None},
     )
 
@@ -56,3 +57,4 @@ def get_db():
         yield db
     finally:
         db.close()
+
