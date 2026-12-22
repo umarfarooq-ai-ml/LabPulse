@@ -5,21 +5,13 @@
 
 LabPulse helps students find an available computer before they sit down. A student selects a free workstation and releases it when finished. The lab administrator can see which computers are occupied, manage the student roster and free a workstation if someone forgets to check out.
 
-## Shared Streamlit lab
+## [Open the live LabPulse demo](https://labpulse-umarfarooq.streamlit.app/)
 
-Run `streamlit run streamlit_app.py` in the project environment or deploy that entry point on Streamlit Community Cloud. The Streamlit component reuses the original HTML, CSS and JavaScript and sends requests to the FastAPI app in the same Python process. Connected sessions share a temporary SQLite database. Data can reset when the host restarts. Use only fictional records.
+1. Enter **Student 1** and roll number **1001**. If that student is busy, try **Student 2** and **1002**.
+2. Select **Use This Computer** on a free workstation. The available count drops by one.
+3. Select **Release Computer** when finished so someone else can use it.
 
-To enable administrator access, configure `ADMIN_PASSWORD` as a private environment variable or Streamlit root secret before the first run. Otherwise the server generates a random password. Never commit it to GitHub.
-
-## Try the demo
-
-1. Enter **Student 1** and roll number **1001**. If that student is already using a computer, try **Student 2** and **1002**.
-2. Choose a free PC and watch its status change to **In Use**.
-3. Release the PC so the next student can use it.
-
-The optional browser-only version in `docs/` starts with 30 workstations and 40 fictional students. Open the admin view in a second tab of the same browser and use the prefilled demo fields to watch a workstation change status. Only enter fictional data.
-
-That version uses browser storage. Each browser has its own lab. For a shared lab with server-side admin authentication, run the original Python app below.
+The live lab has 30 workstations and 40 fictional students. Open a second browser with a different sample student to see updates across sessions. The admin panel is restricted. Use only sample data. The SQLite database can reset when the cloud instance restarts.
 
 ## How it works
 
@@ -49,3 +41,8 @@ Choose a local admin password when prompted. Open [LabPulse](http://127.0.0.1:80
 Use the included [Blueprint](render.yaml) to create a free Python web service. The service seeds sample records at startup and checks `/api/health`. Keep the generated admin password in Render. The public demo restricts student sign-in to existing records.
 
 
+
+## Hosting options
+
+- **Streamlit Community Cloud** runs `streamlit_app.py`. A Streamlit component uses the original HTML, CSS and JavaScript, and forwards actions to FastAPI in the same Python process. Set `ADMIN_PASSWORD` privately in Streamlit Secrets before initializing the database to choose an admin password. Otherwise the app generates a random password.
+- **Local browser sandbox** in `docs/` uses browser storage and prefilled demo admin fields. Serve that folder with a static web server for an isolated walkthrough without Python API calls.
