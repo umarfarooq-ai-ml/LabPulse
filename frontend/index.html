@@ -1,0 +1,748 @@
+<link rel="stylesheet" href="/static/style.css">
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LabPulse | Computer Lab</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-mark">LP</div>
+
+            <div>
+                <h1>LabPulse</h1>
+                <p>Computer Lab</p>
+            </div>
+
+        </div>
+
+        <nav class="navigation">
+
+            <button class="nav-item active" id="studentNav">
+                <span>▣</span>
+                Student
+            </button>
+
+            <button class="nav-item" id="adminNav">
+                <span>◈</span>
+                Admin
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="live-indicator">
+                <span></span>
+                Live System
+            </div>
+
+            <p>Computer Lab 1</p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <p class="eyebrow">REAL-TIME LAB STATUS</p>
+
+                <h2>
+                    Computer Lab 1
+                </h2>
+
+                <p class="subtitle">
+                    Check available computers and start your session.
+                </p>
+
+            </div>
+
+            <div class="topbar-status">
+
+                <span class="status-dot"></span>
+                <span>Live</span>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             STUDENT IDENTIFICATION
+        ========================== -->
+
+        <section class="identify-card" id="identifySection">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">STUDENT ACCESS</p>
+
+                    <h3>
+                        Enter your details
+                    </h3>
+
+                    <p>
+                        Enter your name and roll number to access the lab.
+                    </p>
+
+                </div>
+
+                <div class="step-number">
+                    01
+                </div>
+
+            </div>
+
+
+            <form id="studentForm">
+
+                <div class="input-grid">
+
+                    <div class="input-group">
+
+                        <label for="studentName">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="studentName"
+                            placeholder="e.g. Muhammad"
+                            autocomplete="off"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="rollNumber">
+                            Roll Number
+                        </label>
+
+                        <input
+                            type="text"
+                            id="rollNumber"
+                            placeholder="e.g. 1001"
+                            autocomplete="off"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                    id="continueButton"
+                >
+                    Continue
+                    <span>→</span>
+                </button>
+
+            </form>
+
+
+            <div
+                class="message"
+                id="identifyMessage"
+            ></div>
+
+        </section>
+
+
+        <!-- =========================
+             LAB DASHBOARD
+        ========================== -->
+
+        <section
+            class="dashboard-section hidden"
+            id="dashboardSection"
+        >
+
+            <!-- SUMMARY -->
+
+            <div class="summary-grid">
+
+                <div class="summary-card total-card">
+
+                    <div class="summary-label">
+                        Total Computers
+                    </div>
+
+                    <div
+                        class="summary-number"
+                        id="totalComputers"
+                    >
+                        30
+                    </div>
+
+                    <div class="summary-note">
+                        Computer Lab 1
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card free-card">
+
+                    <div class="summary-label">
+                        Available
+                    </div>
+
+                    <div
+                        class="summary-number"
+                        id="freeComputers"
+                    >
+                        30
+                    </div>
+
+                    <div class="summary-note">
+                        Ready to use
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card use-card">
+
+                    <div class="summary-label">
+                        In Use
+                    </div>
+
+                    <div
+                        class="summary-number"
+                        id="inUseComputers"
+                    >
+                        0
+                    </div>
+
+                    <div class="summary-note">
+                        Currently occupied
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CURRENT SESSION -->
+
+            <div
+                class="current-session hidden"
+                id="currentSession"
+            >
+
+                <div>
+
+                    <p class="eyebrow">
+                        YOUR CURRENT SESSION
+                    </p>
+
+                    <h3 id="currentComputer">
+                        You are currently using PC-01
+                    </h3>
+
+                    <p id="sessionStudent">
+                        Your computer session is active.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="release-button"
+                    id="releaseButton"
+                >
+                    Release Computer
+                </button>
+
+            </div>
+
+
+            <!-- COMPUTER LIST -->
+
+            <div class="computer-section">
+
+                <div class="section-heading computers-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            COMPUTER STATUS
+                        </p>
+
+                        <h3>
+                            Choose a computer
+                        </h3>
+
+                        <p>
+                            Green computers are available. Red computers are currently in use.
+                        </p>
+
+                    </div>
+
+                    <div class="live-badge">
+                        <span></span>
+                        Updates automatically
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="computer-grid"
+                    id="computerGrid"
+                >
+                    <!-- Computers will be loaded here -->
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ADMIN LOGIN
+        ========================== -->
+
+        <section
+            class="admin-section hidden"
+            id="adminSection"
+        >
+
+            <div class="admin-login-card">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            ADMIN ACCESS
+                        </p>
+
+                        <h3>
+                            LabPulse Admin
+                        </h3>
+
+                        <p>
+                            Sign in to manage the computer lab.
+                        </p>
+
+                    </div>
+
+                    <div class="step-number">
+                        A
+                    </div>
+
+                </div>
+
+
+                <form id="adminForm">
+
+                    <div class="input-group">
+
+                        <label for="adminEmail">
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="adminEmail"
+                            placeholder="admin@labpulse.com"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="adminPassword">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="adminPassword"
+                            placeholder="Enter admin password"
+                            required
+                        >
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        Sign In
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+
+                <div
+                    class="message"
+                    id="adminMessage"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ADMIN DASHBOARD
+        ========================== -->
+
+        <section
+            class="admin-dashboard hidden"
+            id="adminDashboard"
+        >
+
+            <!-- ADMIN HEADER -->
+
+            <div class="admin-dashboard-header">
+
+                <div>
+
+                    <p class="eyebrow">
+                        ADMIN DASHBOARD
+                    </p>
+
+                    <h3>
+                        Lab Overview
+                    </h3>
+
+                    <p>
+                        Monitor Computer Lab 1 in real time.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="secondary-button"
+                    id="adminLogout"
+                >
+                    Logout
+                </button>
+
+            </div>
+
+
+            <!-- ADMIN STATS -->
+
+            <div class="summary-grid">
+
+                <div class="summary-card total-card">
+
+                    <div class="summary-label">
+                        Students
+                    </div>
+
+                    <div
+                        class="summary-number"
+                        id="adminStudents"
+                    >
+                        40
+                    </div>
+
+                    <div class="summary-note">
+                        Registered students
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card free-card">
+
+                    <div class="summary-label">
+                        Free PCs
+                    </div>
+
+                    <div
+                        class="summary-number"
+                        id="adminFree"
+                    >
+                        30
+                    </div>
+
+                    <div class="summary-note">
+                        Available now
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card use-card">
+
+                    <div class="summary-label">
+                        In Use
+                    </div>
+
+                    <div
+                        class="summary-number"
+                        id="adminInUse"
+                    >
+                        0
+                    </div>
+
+                    <div class="summary-note">
+                        Active sessions
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ADMIN COMPUTER TABLE -->
+
+            <div class="admin-table-card">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            LIVE MONITOR
+                        </p>
+
+                        <h3>
+                            Computer Activity
+                        </h3>
+
+                    </div>
+
+                    <div class="live-badge">
+                        <span></span>
+                        Live
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Computer</th>
+                                <th>Status</th>
+                                <th>Student</th>
+                                <th>Roll Number</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="adminComputerTable">
+                            <!-- Data loaded by JavaScript -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 ADD NEW STUDENT
+            ========================== -->
+
+            <div class="admin-table-card">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            STUDENT MANAGEMENT
+                        </p>
+
+                        <h3>
+                            Add New Student
+                        </h3>
+
+                        <p>
+                            Admin can register additional students.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form id="addStudentForm">
+
+                    <div class="input-grid">
+
+                        <div class="input-group">
+
+                            <label for="newStudentName">
+                                Student Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="newStudentName"
+                                placeholder="e.g. Hassan"
+                                autocomplete="off"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label for="newStudentRoll">
+                                Roll Number
+                            </label>
+
+                            <input
+                                type="text"
+                                id="newStudentRoll"
+                                placeholder="e.g. 1041"
+                                autocomplete="off"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                        id="addStudentButton"
+                    >
+                        Add Student
+                        <span>+</span>
+                    </button>
+
+                </form>
+
+
+                <div
+                    class="message"
+                    id="addStudentMessage"
+                ></div>
+
+            </div>
+
+
+            <!-- =========================
+                 REGISTERED STUDENTS
+            ========================== -->
+
+            <div class="admin-table-card">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            STUDENT MANAGEMENT
+                        </p>
+
+                        <h3>
+                            Registered Students
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Name</th>
+                                <th>Roll Number</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="studentTable">
+                            <!-- Data loaded by JavaScript -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             FOOTER
+        ========================== -->
+
+        <footer>
+
+            <p>
+                LabPulse • Real-Time Computer Lab Availability System
+            </p>
+
+            <p>
+                Computer Lab 1 • 30 PCs
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <script src="/static/app.js"></script>
+
+</body>
+
+</html>

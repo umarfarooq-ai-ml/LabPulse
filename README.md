@@ -1,2 +1,41 @@
 # LabPulse
-Find a free computer, claim a workstation, and track lab usage with FastAPI and SQLite. My final project for the Bano Qabil Python Programming course.
+
+**My final project for the Bano Qabil Python Programming course**  
+[Umar Farooq](https://github.com/umarfarooq-ai-ml)
+
+LabPulse helps students find an available computer before they sit down. A student selects a free workstation and releases it when finished. The lab administrator can see which computers are occupied, manage the student roster and free a workstation if someone forgets to check out.
+
+## Try the demo
+
+1. Enter **Student 1** and roll number **1001**. If that student is already using a computer, try **Student 2** and **1002**.
+2. Choose a free PC and watch its status change to **In Use**.
+3. Release the PC so the next student can use it.
+
+The demo starts with 30 workstations and 40 fictional students. Everyone shares the same lab. Use sample data only. The free Render service can take about a minute to wake up, and its SQLite data resets after a restart.
+
+## How it works
+
+| Layer | Role |
+| --- | --- |
+| HTML, CSS and JavaScript | Display workstation availability and handle student and admin actions |
+| Python and FastAPI | Serve the interface, validate requests and manage sessions |
+| SQLAlchemy and SQLite | Store the lab, computers, student records and assignments |
+
+Student identification uses a name and roll number for demonstration. It does not verify a real identity. Admin routes require a signed session, and admin passwords are hashed with Argon2.
+
+## Run locally
+
+With Python installed, open PowerShell in the repository folder.
+
+~~~powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe seed.py
+.\.venv\Scripts\python.exe -m uvicorn main:app
+~~~
+
+Choose a local admin password when prompted. Open [LabPulse](http://127.0.0.1:8000/) or explore the [API documentation](http://127.0.0.1:8000/docs). The local admin email is `admin@labpulse.com`. Re-running the seed script preserves the existing account.
+
+## Deploy on Render
+
+Use the included [Blueprint](render.yaml) to create a free Python web service. The service seeds sample records at startup and checks `/api/health`. Keep the generated admin password in Render. The public demo restricts student sign-in to existing records.

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: labpulse-umarfarooq
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python seed.py && uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: LABPULSE_DEMO
+        value: "1"
